@@ -4,21 +4,20 @@ var checkInclusion = function (s1, s2) {
   let freq1 = new Array(26).fill(0);
   let freq2 = new Array(26).fill(0);
   for (let ch of s1) {
-    freq1[ch.charCodeAt(0) - 97]++;
+    freq1[ch.charCodeAt(0) - 97]++; //increament value of  this arr[i]
   }
 
   let left = 0;
 
   for (let right = 0; right < s2.length; right++) {
     freq2[s2[right].charCodeAt(0) - 97]++;
-    
+
     if (right - left + 1 > s1.length) {
       freq2[s2[left].charCodeAt(0) - 97]--;
       left++;
     }
-    console.log("freq1", freq1);
-    console.log("freq2", freq2);
-
+   
+    console.log(freq1.join() ,"===", freq2.join())
     if (freq1.join() === freq2.join()) {
       return true;
     }
